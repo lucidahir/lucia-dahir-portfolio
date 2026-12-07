@@ -338,7 +338,51 @@
       .contact { padding: 75px 7%; }
       footer { gap: 15px; flex-wrap: wrap; }
     }
- 
+ .video-pair {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 24px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.video-grid video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.wip-gallery {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 24px 100px;
+}
+
+.wip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.wip-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .video-grid,
+  .wip-grid {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
@@ -375,43 +419,43 @@
   </header>
 
   <main>
-    <section class="hero">
+   <section class="hero">
   <div class="hero-content">
-    <p class="eyebrow" data-es="AI & Hybrid Workflows" data-en="AI & Hybrid Workflows">
-      AI & Hybrid Workflows
-    </p>
+    <p class="eyebrow">3D & AI Hybrid Workflows</p>
 
-    <h1 data-es="AI Hybrid Film & Advertising" data-en="AI Hybrid Film & Advertising">
-      AI Hybrid Film & Advertising
-    </h1>
+    <h1>ComfyUI × Unreal Engine</h1>
 
     <div class="hero-bottom">
       <span class="hero-line"></span>
-      <p data-es="Cine, publicidad y exploraciones visuales con inteligencia artificial"
-         data-en="Film, advertising and visual explorations with artificial intelligence">
-        Cine, publicidad y exploraciones visuales con inteligencia artificial
-      </p>
+      <p>Hybrid Environment · AI & Real-time 3D</p>
     </div>
   </div>
 </section>
    
-   <section class="work" id="work">
+   <<section class="video-pair">
+  <div class="video-grid">
+
+    <video autoplay muted loop playsinline>
+      <source src="comfy-unreal-01.mp4" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop playsinline>
+      <source src="comfy-unreal-02.mp4" type="video/mp4">
+    </video>
+
+  </div>
+</section>
+
+<section class="wip-gallery">
   <div class="work-heading">
-    <h2 data-es="Proyectos" data-en="Selected Work">Proyectos</h2>
-    <p data-es="AI Hybrid Film & Advertising"
-       data-en="AI Hybrid Film & Advertising">
-      AI Hybrid Film & Advertising
-    </p>
+    <h2>Work in Progress</h2>
+    <p>ComfyUI × Unreal Engine</p>
   </div>
 
-  <div class="project-grid">
-    <article class="project">
-      <a class="project-image project-one" href="marilyn-monroe.html" aria-label="Marilyn Monroe"></a>
-      <div class="project-info">
-        <h3>Marilyn Monroe</h3>
-        <span>AI Visual Art</span>
-      </div>
-    </article>
+  <div class="wip-grid">
+    <img src="comfy-wip-01.png" alt="Work in progress 1">
+    <img src="comfy-wip-02.png" alt="Work in progress 2">
+    <img src="comfy-wip-03.png" alt="Work in progress 3">
   </div>
 </section>
 
