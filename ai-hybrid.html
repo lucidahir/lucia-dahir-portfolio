@@ -1,1 +1,517 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lucía Dahir — 3D Artist creating digital worlds and hybrid visual experiences.">
+  <title>Lucía Dahir — 3D Artist</title>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange: #E87536;
+      --olive: #748B55;
+      --cream: #F4EBDD;
+      --sage: #B6C69A;
+      --blue: #A9D2E8;
+      --apricot: #E9A05B;
+      --ink: #292A23;
+      --paper: #FAF7F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 28px 5.5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      letter-spacing: -1px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav a, .language button {
+      transition: opacity .25s;
+    }
+
+    .nav a:hover, .language button:hover { opacity: .65; }
+
+    .language {
+      display: flex;
+      gap: 8px;
+      margin-left: 8px;
+    }
+
+    .language button {
+      border: 0;
+      background: transparent;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+      opacity: .55;
+    }
+
+    .language button.active { opacity: 1; }
+    .linkedin-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  color: var(--olive);
+  transition: color .3s, transform .3s;
+}
+
+.linkedin-link svg {
+  width: 100%;
+  height: 100%;
+}
+
+.linkedin-link:hover {
+  color: var(--orange);
+  transform: translateY(-2px);
+}
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 150px 8% 85px;
+      color: white;
+      position: relative;
+      background:
+        linear-gradient(0deg, rgba(22,29,23,.55), rgba(22,29,23,.05) 75%),
+        url('hero.jpg')
+        center 55% /cover;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 8vw, 104px);
+      font-weight: 500;
+      line-height: .98;
+      letter-spacing: -3px;
+      max-width: 800px;
+    }
+
+    .hero h1 em { color: var(--blue); font-weight: 500; }
+
+    .hero-bottom {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      letter-spacing: .4px;
+    }
+
+    .hero-line {
+      width: 48px;
+      height: 1px;
+      background: var(--orange);
+    }
+
+    .intro {
+      padding: 105px 12%;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 9%;
+      align-items: start;
+    }
+
+    .section-label {
+      color: var(--olive);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding-top: 10px;
+    }
+
+    .intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 45px);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .intro h2 em { color: var(--orange); }
+
+    .work {
+      padding: 90px 7% 120px;
+      background: var(--cream);
+    }
+
+    .work-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .work-heading h2, .about h2, .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      font-size: clamp(42px, 6vw, 68px);
+      letter-spacing: -1.5px;
+    }
+
+    .work-heading p {
+      font-size: 12px;
+      color: #77776C;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 55px 32px;
+      align-items: start;
+    }
+
+    .project:first-child { grid-row: span 2; }
+
+    .project-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      transition: transform .5s;
+    }
+
+    .project:first-child .project-image { aspect-ratio: 4 / 5; }
+
+    .project-image:hover { transform: scale(.99); }
+
+    .project-one {
+      background-image: url('project-one.jpg');
+    }
+
+}
+    .project-two {
+      background-image: url('project-two.jpg');
+    }
+
+    .project-three {
+      background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85');
+    }
+
+    .project-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-top: 16px;
+      align-items: baseline;
+    }
+
+    .project-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .project-info span {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--olive);
+      text-align: right;
+    }
+
+    .about {
+      padding: 115px 12%;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10%;
+      background: var(--paper);
+    }
+
+    .about h2 { margin-bottom: 28px; }
+
+    .about-copy p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #55564E;
+      margin-bottom: 19px;
+    }
+
+    .about-copy p:last-child { margin-bottom: 0; }
+
+    .contact {
+      padding: 95px 8%;
+      background: var(--olive);
+      color: white;
+      text-align: center;
+    }
+
+    .contact .section-label { color: var(--sage); }
+
+    .contact h2 { margin: 18px 0 28px; }
+
+   .location {
+  margin-top: 18px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--olive);
+  text-transform: uppercase;
+    }
+
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 25px 6%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+    }
+
+    @media (max-width: 700px) {
+      .topbar { padding: 22px 6%; }
+      .brand { font-size: 21px; }
+      .nav { gap: 13px; font-size: 10px; }
+      .nav a:nth-child(2) { display: none; }
+      .hero { min-height: 78vh; padding: 130px 7% 65px; }
+      .hero h1 { letter-spacing: -1.5px; }
+      .intro, .about {
+        padding: 75px 8%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      .work { padding: 75px 7%; }
+      .work-heading { display: block; }
+      .work-heading p { margin-top: 12px; }
+      .project-grid { grid-template-columns: 1fr; gap: 35px; }
+      .project:first-child { grid-row: auto; }
+      .project:first-child .project-image { aspect-ratio: 4 / 3; }
+      .contact { padding: 75px 7%; }
+      footer { gap: 15px; flex-wrap: wrap; }
+    }
+ 
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">Lucía Dahir.</a>
+
+   
+
+<nav class="nav">
+  <a href="#work" data-es="Proyectos" data-en="Work">Proyectos</a>
+  <a href="#about" data-es="Sobre mí" data-en="About">Sobre mí</a>
+  <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
+
+  <div class="language">
+    <button class="active" onclick="setLanguage('es')">ES</button>
+    <span>/</span>
+    <button onclick="setLanguage('en')">EN</button>
+  </div>
+
+  <a class="linkedin-link"
+     href="https://www.linkedin.com/in/lucia-dahir/"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="LinkedIn">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+    </svg>
+  </a>
+</nav>
+
+
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow" data-es="3D Artist · Digital Worlds" data-en="3D Artist · Digital Worlds">3D Artist · Digital Worlds</p>
+        <h1 data-es="Mundos digitales, <em>imaginados naturalmente.</em>" data-en="Digital worlds, <em>naturally imagined.</em>">
+          Mundos digitales, <em>imaginados naturalmente.</em>
+        </h1>
+        <div class="hero-bottom">
+          <span class="hero-line"></span>
+          <p data-es="Creación de entornos y experiencias visuales híbridas" data-en="Creating environments and hybrid visual experiences">
+            Creación de entornos y experiencias visuales híbridas
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p class="section-label" data-es="Mi enfoque" data-en="My approach">Mi enfoque</p>
+      <h2 data-es="Exploro el encuentro entre lo cotidiano y lo extraordinario, creando imágenes que despiertan curiosidad y se sienten <em>reales.</em>" data-en="I explore the meeting point between the familiar and the extraordinary, creating imagery that sparks curiosity and feels <em>real.</em>">
+        Exploro el encuentro entre lo cotidiano y lo extraordinario, creando imágenes que despiertan curiosidad y se sienten <em>reales.</em>
+      </h2>
+    </section>
+
+    <section class="work" id="work">
+  <div class="work-heading">
+    <h2 data-es="Portfolio" data-en="Selected Work">Portfolio</h2>
+    <p data-es="3D Worlds · Generative AI · Visual Experiments"
+       data-en="3D Worlds · Generative AI · Visual Experiments">
+      3D Worlds · Generative AI · Visual Experiments
+    </p>
+  </div>
+
+      <div class="project-grid">
+        <article class="project">
+          <a class="project-image project-one" href="#contact" aria-label="Project one"></a>
+          <div class="project-info">
+            <h3 data-es="AI Hybrid Film & Advertising" data-en="AI Hybrid Film & Advertising">AI Hybrid Film & Advertising</h3>
+            <span>AI & Hybrid Workflows</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <a class="project-image project-two" href="#contact" aria-label="Project two"></a>
+          <div class="project-info">
+            <h3 data-es="Cinematic Environment Design" data-en="Cinematic 3D Environment Design">Cinematic Environment Design</h3>
+            <span>3D Worlds & Environments</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <a class="project-image project-three" href="#contact" aria-label="Project three"></a>
+          <div class="project-info">
+            <h3 data-es="Experimental Visual Arts" data-en="Experimental Visual Arts">Experimental Visual Arts</h3>
+            <span>Visual Experiments</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <p class="section-label" data-es="Un poco sobre mí" data-en="A little about me">Un poco sobre mí</p>
+        <h2 data-es="About" data-en="About">About</h2>
+      </div>
+
+      <div class="about-copy">
+        <p data-es="Soy realizadora audiovisual y técnica en producción 3D. Desde hace cuatro años trabajo de forma independiente, desarrollando proyectos visuales que combinan creatividad, narrativa y tecnología."
+           data-en="I'm an audiovisual filmmaker and 3D production technician with four years of experience working independently, developing visual projects that bring together creativity, storytelling and technology.">
+          Soy realizadora audiovisual y técnica en producción 3D. Desde hace cuatro años trabajo de forma independiente, desarrollando proyectos visuales que combinan creatividad, narrativa y tecnología.
+        </p>
+
+        <p data-es="Mi trabajo se centra en la creación de mundos digitales, entornos y conceptos visuales. Me interesa explorar situaciones que puedan ser extraordinarias y cotidianas al mismo tiempo, construyendo atmósferas e imágenes que despierten curiosidad sin perder su verosimilitud."
+           data-en="My work focuses on creating digital worlds, environments and visual concepts. I'm drawn to exploring ideas that feel both extraordinary and familiar, building atmospheres and imagery that spark curiosity while maintaining a strong sense of realism.">
+          Mi trabajo se centra en la creación de mundos digitales, entornos y conceptos visuales. Me interesa explorar situaciones que puedan ser extraordinarias y cotidianas al mismo tiempo, construyendo atmósferas e imágenes que despierten curiosidad sin perder su verosimilitud.
+        </p>
+
+        <p data-es="Actualmente estoy enfocada en proyectos de publicidad con inteligencia artificial y workflows híbridos que combinan Unreal Engine y herramientas generativas."
+           data-en="I'm currently focused on AI-driven advertising projects and hybrid workflows combining Unreal Engine with AI generative tools.">
+          Actualmente estoy enfocada en proyectos de publicidad con inteligencia artificial y workflows híbridos que combinan Unreal Engine y herramientas de IA generativas.
+        </p>
+
+        <p data-es="Me apasiona experimentar con nuevas posibilidades visuales, encontrar formas originales de contar historias y crear imágenes que, por más inesperadas que sean, se sientan reales."
+           data-en="I'm passionate about exploring new visual possibilities, finding original ways to tell stories and creating images that, no matter how unexpected they may be, still feel real.">
+          Me apasiona experimentar con nuevas posibilidades visuales, encontrar formas originales de contar historias y crear imágenes que, por más inesperadas que sean, se sientan reales.
+        </p>
+      </div>
+    </section>
+
+   
+
+<section class="contact" id="contact">
+  <p class="section-label" data-es="¿Trabajamos juntos?" data-en="Let's work together">¿Trabajamos juntos?</p>
+  <h2 data-es="Hablemos." data-en="Let's talk.">Hablemos.</h2>
+
+  <a class="email" href="mailto:luciadahir@gmail.com">luciadahir@gmail.com</a>
+
+  <p class="section-label">Buenos Aires, Argentina</p>
+
+  
+<a href="https://www.linkedin.com/in/lucia-dahir/"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="LinkedIn"
+ style="display:inline-block; width:24px; height:24px; color:#ffffff; text-decoration:none; vertical-align:middle; margin-top:12px;">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+  </svg>
+</a>
+
+</section>
+
+</main>
+
+
+
+
+  <footer>
+    <span class="footer-brand">Lucía Dahir.</span>
+    <span>3D Artist · Digital Worlds · Generative AI</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script>
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+
+      document.querySelectorAll('[data-es]').forEach(element => {
+        element.innerHTML = element.getAttribute('data-' + language);
+      });
+
+      document.querySelectorAll('.language button').forEach(button => {
+        button.classList.toggle(
+          'active',
+          button.textContent.toLowerCase() === language
+        );
+      });
+    }
+  </script>
+
+</body>
+</html>
+
