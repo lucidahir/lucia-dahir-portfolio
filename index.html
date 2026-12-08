@@ -170,15 +170,18 @@
       padding-top: 10px;
     }
 
-    .intro h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4vw, 45px);
-      font-weight: 500;
-      line-height: 1.25;
-    }
+   .intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(23px, 2.5vw, 32px);
+  font-weight: 500;
+  line-height: 1.3;
+  max-width: 850px;
+}
 
-    .intro h2 em { color: var(--orange); }
-
+.intro h2 em {
+  color: var(--orange);
+  font-style: normal;
+}
     .work {
       padding: 90px 7% 120px;
       background: var(--cream);
@@ -388,15 +391,16 @@
       </div>
     </section>
 
-   <section class="intro">
+  <section class="intro">
   <p class="section-label" data-es="Mi enfoque" data-en="My approach">Mi enfoque</p>
-  <h2
-    data-es="Me gusta explorar lo cotidiano desde otra mirada, creando imágenes y pequeños mundos que despierten curiosidad y tengan algo de extraordinario."
-    data-en="I like exploring everyday life from a different perspective, creating images and small worlds that spark curiosity and hold something extraordinary.">
-    Me gusta explorar lo cotidiano desde otra mirada, creando imágenes y pequeños mundos que despierten curiosidad y tengan algo de extraordinario.
+
+  <h2>
+    <span data-es="Me gusta explorar lo cotidiano desde otra mirada, creando imágenes y pequeños mundos que despierten curiosidad y tengan algo de "
+          data-en="I like exploring everyday life from a different perspective, creating images and small worlds that spark curiosity and hold something ">
+      Me gusta explorar lo cotidiano desde otra mirada, creando imágenes y pequeños mundos que despierten curiosidad y tengan algo de
+    </span><em data-es="extraordinario." data-en="extraordinary.">extraordinario.</em>
   </h2>
 </section>
-
     <section class="work" id="work">
   <div class="work-heading">
     <h2 data-es="Portfolio" data-en="Selected Work">Portfolio</h2>
