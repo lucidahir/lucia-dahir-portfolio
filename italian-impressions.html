@@ -437,7 +437,49 @@
   .abandoned-bw {
     grid-template-columns: 1fr;
   }
+.italian-gallery {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 24px 100px;
+}
 
+.italian-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 35px;
+}
+
+.italian-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.italian-images img:last-child {
+  grid-column: 1 / -1;
+  width: 50%;
+  justify-self: center;
+}
+
+.italian-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .italian-images {
+    grid-template-columns: 1fr;
+  }
+
+  .italian-images img:last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+}
   </style>
 </head>
 
@@ -482,47 +524,18 @@
       <p>Unreal Engine · Environment Design</p>
     </div>
   </div>
-
-<section class="abandoned-gallery">
-  <div class="abandoned-color">
+<section class="italian-gallery">
+  <div class="italian-images">
     <img src="ItaliaPaint_01.png" alt="Italian Impressions — Image 1">
     <img src="ItaliaPaint_02.png" alt="Italian Impressions — Image 2">
     <img src="ItaliaPaint_03.png" alt="Italian Impressions — Image 3">
   </div>
 
-  <div class="video-project">
+  <div class="italian-video">
     <video controls muted playsinline preload="metadata">
       <source src="ItaliaPaint_04.mp4" type="video/mp4">
     </video>
   </div>
 </section>
-
-</main>
-
-  <footer>
-    <span class="footer-brand">Lucía Dahir.</span>
-    <span>3D Artist · Digital Worlds · Generative AI</span>
-    <span>© 2026</span>
-  </footer>
-
-  <script>
-    function setLanguage(language) {
-      document.documentElement.lang = language;
-
-      document.querySelectorAll('[data-es]').forEach(element => {
-        element.innerHTML = element.getAttribute('data-' + language);
-      });
-
-      document.querySelectorAll('.language button').forEach(button => {
-        button.classList.toggle(
-          'active',
-          button.textContent.toLowerCase() === language
-        );
-      });
-    }
-  </script>
-
-</body>
-</html>
 
 
