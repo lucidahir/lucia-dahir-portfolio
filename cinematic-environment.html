@@ -205,71 +205,58 @@
       text-transform: uppercase;
     }
 
-    .project-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 55px 32px;
-      align-items: start;
-    }
-
-    .project:first-child { grid-row: span 2; }
-
-    .project-image {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background-size: cover;
-      background-position: center;
-      transition: transform .5s;
-    }
-
-    .project:first-child .project-image { aspect-ratio: 4 / 5; }
-
-    .project-image:hover { transform: scale(.99); }
-
-    .project-one {
-      background-image: url('AbandonedINT - cover.png');
+   .project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 65px;
+  align-items: start;
 }
-    }
 
-    .project-two {
-      background-image: url('comfy-cover.png');
-    }
-.project-three {
-  background-image: url('skincare-cover.png');
-    }
-.project-four {
-  background-image: url('ceramic-cover.jpg');
+.project {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
 }
-    .project-five {
-  background-image: url('rica_cover.jpg');
+
+.project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  transition: transform .5s;
 }
-    .project-six {
-  background-image: url('UECity - cover.png');
+
+.project-image:hover {
+  transform: scale(.99);
 }
-    .project-info {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      padding-top: 16px;
-      align-items: baseline;
-    }
 
-    .project-info h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 25px;
-      font-weight: 500;
-    }
+.project-one {
+  background-image: url('AbandonedINT - cover.png');
+}
 
-    .project-info span {
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--olive);
-      text-align: right;
-    }
+.project-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 16px;
+  align-items: baseline;
+}
 
+.project-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.project-info span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--olive);
+  text-align: right;
+}
     .about {
       padding: 115px 12%;
       display: grid;
