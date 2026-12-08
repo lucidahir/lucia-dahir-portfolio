@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lucía Dahir — 3D Artist creating digital worlds and hybrid visual experiences.">
+  <title>Lucía Dahir — 3D Artist</title>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange: #E87536;
+      --olive: #748B55;
+      --cream: #F4EBDD;
+      --sage: #B6C69A;
+      --blue: #A9D2E8;
+      --apricot: #E9A05B;
+      --ink: #292A23;
+      --paper: #FAF7F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 28px 5.5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      letter-spacing: -1px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav a, .language button {
+      transition: opacity .25s;
+    }
+
+    .nav a:hover, .language button:hover { opacity: .65; }
+
+    .language {
+      display: flex;
+      gap: 8px;
+      margin-left: 8px;
+    }
+
+    .language button {
+      border: 0;
+      background: transparent;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+      opacity: .55;
+    }
+
+    .language button.active { opacity: 1; }
+    .linkedin-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  color: var(--olive);
+  transition: color .3s, transform .3s;
+}
+
+.linkedin-link svg {
+  width: 100%;
+  height: 100%;
+}
+
+.linkedin-link:hover {
+  color: var(--orange);
+  transform: translateY(-2px);
+}
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 150px 8% 85px;
+      color: white;
+      position: relative;
+      background:
+        linear-gradient(0deg, rgba(22,29,23,.55), rgba(22,29,23,.05) 75%),
+        url('hero.jpg')
+        center 55% /cover;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 8vw, 104px);
+      font-weight: 500;
+      line-height: .98;
+      letter-spacing: -3px;
+      max-width: 800px;
+    }
+
+    .hero h1 em { color: var(--blue); font-weight: 500; }
+
+    .hero-bottom {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      letter-spacing: .4px;
+    }
+
+    .hero-line {
+      width: 48px;
+      height: 1px;
+      background: var(--orange);
+    }
+
+    .intro {
+      padding: 105px 12%;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 9%;
+      align-items: start;
+    }
+
+    .section-label {
+      color: var(--olive);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding-top: 10px;
+    }
+
+    .intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 45px);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .intro h2 em { color: var(--orange); }
+
+    .work {
+      padding: 90px 7% 120px;
+      background: var(--cream);
+    }
+
+    .work-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .work-heading h2, .about h2, .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      font-size: clamp(42px, 6vw, 68px);
+      letter-spacing: -1.5px;
+    }
+
+    .work-heading p {
+      font-size: 12px;
+      color: #77776C;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 55px 32px;
+      align-items: start;
+    }
+
+    .project:first-child { grid-row: span 2; }
+
+    .project-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      transition: transform .5s;
+    }
+
+    .project:first-child .project-image { aspect-ratio: 4 / 5; }
+
+    .project-image:hover { transform: scale(.99); }
+
+    .project-one {
+      background-image: url('project-one.jpg');
+    }
+
+}
+    .project-two {
+      background-image: url('project-two.jpg');
+    }
+
+    .project-three {
+      background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85');
+    }
+
+    .project-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-top: 16px;
+      align-items: baseline;
+    }
+
+    .project-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .project-info span {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--olive);
+      text-align: right;
+    }
+
+    .about {
+      padding: 115px 12%;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10%;
+      background: var(--paper);
+    }
+
+    .about h2 { margin-bottom: 28px; }
+
+    .about-copy p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #55564E;
+      margin-bottom: 19px;
+    }
+
+    .about-copy p:last-child { margin-bottom: 0; }
+
+    .contact {
+      padding: 95px 8%;
+      background: var(--olive);
+      color: white;
+      text-align: center;
+    }
+
+    .contact .section-label { color: var(--sage); }
+
+    .contact h2 { margin: 18px 0 28px; }
+
+   .location {
+  margin-top: 18px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--olive);
+  text-transform: uppercase;
+    }
+
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 25px 6%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+    }
+
+    @media (max-width: 700px) {
+      .topbar { padding: 22px 6%; }
+      .brand { font-size: 21px; }
+      .nav { gap: 13px; font-size: 10px; }
+      .nav a:nth-child(2) { display: none; }
+      .hero { min-height: 78vh; padding: 130px 7% 65px; }
+      .hero h1 { letter-spacing: -1.5px; }
+      .intro, .about {
+        padding: 75px 8%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      .work { padding: 75px 7%; }
+      .work-heading { display: block; }
+      .work-heading p { margin-top: 12px; }
+      .project-grid { grid-template-columns: 1fr; gap: 35px; }
+      .project:first-child { grid-row: auto; }
+      .project:first-child .project-image { aspect-ratio: 4 / 3; }
+      .contact { padding: 75px 7%; }
+      footer { gap: 15px; flex-wrap: wrap; }
+    }
+    .video-project {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 50px 24px;
+}
+
+.video-project video {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 0 auto;
+}
+.uecity-gallery {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 24px 100px;
+}
+
+.uecity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.uecity-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .uecity-grid {
+    grid-template-columns: 1fr;
+  }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">Lucía Dahir.</a>
+
+   
+
+<nav class="nav">
+<a href="index.html#work" data-es="Proyectos" data-en="Work">Proyectos</a>
+<a href="index.html#about" data-es="Sobre mí" data-en="About">Sobre mí</a>
+<a href="index.html#contact" data-es="Contacto" data-en="Contact">Contacto</a>
+
+  <div class="language">
+    <button class="active" onclick="setLanguage('es')">ES</button>
+    <span>/</span>
+    <button onclick="setLanguage('en')">EN</button>
+  </div>
+
+  <a class="linkedin-link"
+     href="https://www.linkedin.com/in/lucia-dahir/"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="LinkedIn">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+    </svg>
+  </a>
+</nav>
+
+
+  </header>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">AI & Hybrid Workflows</p>
+
+    <h1>European City</h1>
+
+    <div class="hero-bottom">
+      <span class="hero-line"></span>
+      <p>Architectural Visualization · Unreal Engine × ComfyUI</p>
+    </div>
+  </div>
+</section>
+<section class="video-project">
+  <video controls playsinline preload="metadata">
+    <source src="marilyn-monroe.mp4" type="video/mp4">
+    Tu navegador no puede reproducir este video.
+  </video>
+</section>
+
+<section class="uecity-gallery">
+  <div class="uecity-grid">
+    <img src="UECity_01.png" alt="European City — Atmospheric Study 1">
+    <img src="UECity_02.png" alt="European City — Atmospheric Study 2">
+    <img src="UECity_03.png" alt="European City — Atmospheric Study 3">
+    <img src="UECity_04.png" alt="European City — Atmospheric Study 4">
+    <img src="UECity_05.png" alt="European City — Atmospheric Study 5">
+    <img src="UECity_06.png" alt="European City — Atmospheric Study 6">
+    <img src="UECity_07.png" alt="European City — Atmospheric Study 7">
+    <img src="UECity_08.png" alt="European City — Atmospheric Study 8">
+  </div>
+</section>
+
+</main>
+
+
+  <footer>
+    <span class="footer-brand">Lucía Dahir.</span>
+    <span>3D Artist · Digital Worlds · Generative AI</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script>
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+
+      document.querySelectorAll('[data-es]').forEach(element => {
+        element.innerHTML = element.getAttribute('data-' + language);
+      });
+
+      document.querySelectorAll('.language button').forEach(button => {
+        button.classList.toggle(
+          'active',
+          button.textContent.toLowerCase() === language
+        );
+      });
+    }
+  </script>
+
+</body>
+</html>
+
+
