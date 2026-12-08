@@ -359,11 +359,32 @@
   height: auto;
 }
 
+.experimental-pair {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: start;
+}
+
+.experimental-pair img,
+.experimental-pair video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 @media (max-width: 700px) {
   .experimental-gallery {
     grid-template-columns: 1fr;
     padding: 30px 20px 70px;
-        gap: 22px;
+    gap: 22px;
+  }
+
+  .experimental-pair {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
 }
 </style>
@@ -417,9 +438,18 @@
 
 
 <section class="experimental-gallery">
+
   <img src="Experimental_01.png" alt="Visual Experiment 01">
   <img src="Experimental_02.png" alt="Visual Experiment 02">
-  <img src="Experimental_03.png" alt="Visual Experiment 03">
+
+  <div class="experimental-pair">
+    <img src="Experimental_03.png" alt="Visual Experiment 03">
+
+    <video controls muted playsinline preload="metadata">
+      <source src="Experimental_08.mp4" type="video/mp4">
+    </video>
+  </div>
+
   <img src="Experimental_04.png" alt="Visual Experiment 04">
   <img src="Experimental_05.png" alt="Visual Experiment 05">
   <img src="Experimental_06.png" alt="Visual Experiment 06">
@@ -428,11 +458,7 @@
     <source src="Experimental_07.mp4" type="video/mp4">
   </video>
 
-  <video controls muted playsinline preload="metadata">
-    <source src="Experimental_08.mp4" type="video/mp4">
-  </video>
 </section>
-
 </main>
 
 
