@@ -105,7 +105,28 @@
   color: var(--orange);
   transform: translateY(-2px);
 }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  transition: color .3s, transform .3s;
+}
 
+.back-link span {
+  color: var(--orange);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.back-link:hover {
+  color: var(--orange);
+  transform: translateX(-4px);
+}
     .hero {
       min-height: 90vh;
       display: flex;
@@ -455,8 +476,12 @@
 
 <section class="hero">
   <div class="hero-content">
-  <p class="eyebrow">AI & Hybrid Workflows</p>
-    <h1>Ceramic</h1>
+    <a class="back-link" href="ai-hybrid.html">
+      <span>←</span> Volver a AI Hybrid Film & Advertising
+    </a>
+
+    <p class="eyebrow">AI & Hybrid Workflows</p>
+    <h1>Flora Arte & Deco </h1>
 
     <div class="hero-bottom">
       <span class="hero-line"></span>
