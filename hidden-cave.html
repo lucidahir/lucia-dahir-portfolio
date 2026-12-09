@@ -105,7 +105,28 @@
   color: var(--orange);
   transform: translateY(-2px);
 }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  transition: color .3s, transform .3s;
+}
 
+.back-link span {
+  color: var(--orange);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.back-link:hover {
+  color: var(--orange);
+  transform: translateX(-4px);
+}
     .hero {
       min-height: 90vh;
       display: flex;
@@ -231,8 +252,6 @@
     .project-one {
       background-image: url('project-one.jpg');
     }
-
-}
     .project-two {
       background-image: url('project-two.jpg');
     }
@@ -408,8 +427,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  margin-bottom: 35px;
-  align-items: start;
 }
 
 .abandoned-gallery img {
@@ -417,13 +434,9 @@
   width: 100%;
   height: auto;
 }
-
 .cave-third {
   grid-column: 1 / -1;
-  width: 50% !important;
-  justify-self: center;
 }
-
 .video-project {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -445,33 +458,7 @@
   .video-project {
     grid-template-columns: 1fr;
   }
-.abandoned-gallery img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
-
-.video-project {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 30px 24px 100px;
-}
-
-.video-project video {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@media (max-width: 700px) {
-  .abandoned-color,
-  .video-project {
-    grid-template-columns: 1fr;
-  }
 
   </style>
 </head>
@@ -506,21 +493,25 @@
 
 
   </header>
-
 <section class="hero">
   <div class="hero-content">
+
+    <a class="back-link" href="cinematic-environment.html">
+      <span>←</span> Volver a Cinematic Environment Design
+    </a>
+
     <p class="eyebrow">Cinematic Environment Design</p>
     <h1>Hidden Cave</h1>
+
     <div class="hero-bottom">
       <span class="hero-line"></span>
       <p>Unreal Engine · 3D Environment</p>
     </div>
+
   </div>
-
 </section>
-<<section class="abandoned-gallery">
+<main>
 <section class="abandoned-gallery">
-
   <div class="abandoned-color">
     <img src="HiddenCave_01.png" alt="Hidden Cave — Image 1">
     <img src="HiddenCave_02.png" alt="Hidden Cave — Image 2">
